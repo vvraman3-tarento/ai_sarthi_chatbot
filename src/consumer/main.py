@@ -1,6 +1,6 @@
 """Kafka consumer: reads chat turn events and writes them to Postgres (chat_history).
 
-Run (separate from the API):  python -m ai_search_service.consumer.main
+Run (separate from the API):  python -m src.consumer.main
 
 - An invalid message is logged and skipped, so one bad message cannot block the rest.
 - A Postgres error is retried until it works; the Kafka offset is committed only after the row is saved,
@@ -12,9 +12,9 @@ import logging
 from aiokafka import AIOKafkaConsumer
 from pydantic import ValidationError
 
-from ai_search_service.core.config import settings
-from ai_search_service.events.schema import ChatTurnEvent
-from ai_search_service.storage import db
+from src.core.config import settings
+from src.events.schema import ChatTurnEvent
+from src.storage import db
 
 GROUP_ID = "chat-history-writer"
 RETRY_SECONDS = 5

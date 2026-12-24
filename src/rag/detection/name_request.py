@@ -6,7 +6,7 @@ native script ("मेरा नाम क्या है") is not recognised, 
 """
 import re
 
-from ai_search_service.rag.detection.route import normalize
+from src.rag.detection.route import normalize
 
 NAME_REQUEST = re.compile(
     r"\bmy (?:(?:full|first|complete|whole) )?name\b"

@@ -5,8 +5,8 @@ Run from the project root: python -m unittest discover -s tests -t .   (pytest a
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from ai_search_service.events import producer
-from ai_search_service.events.schema import ChatTurnEvent
+from src.events import producer
+from src.events.schema import ChatTurnEvent
 
 EVENT = ChatTurnEvent(user_id="u", session_id="s-1", conversation_id="c-1", query="q", answer="a",
                       metadata_filters=[{"field": "language", "value": "Hindi"}])

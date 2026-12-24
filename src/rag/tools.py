@@ -8,9 +8,9 @@ import logging
 import time
 from dataclasses import dataclass, field
 
-from ai_search_service.core.config import MAX_SEARCHES
-from ai_search_service.rag import retrieval
-from ai_search_service.rag.filters import KB_CONTENT_TYPES, clean_filters
+from src.core.config import MAX_SEARCHES
+from src.rag import retrieval
+from src.rag.filters import KB_CONTENT_TYPES, clean_filters
 
 log = logging.getLogger("rag.tools")
 

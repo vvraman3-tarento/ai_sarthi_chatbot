@@ -4,8 +4,8 @@ Run from the project root: python -m unittest discover -s tests -t .   (pytest a
 """
 import unittest
 
-from ai_search_service.rag.agent import _contents, parse_reply
-from ai_search_service.rag.prompts import AGENT_SYSTEM_PROMPT, AGENT_USER_PROMPT, fill
+from src.rag.agent import _contents, parse_reply
+from src.rag.prompts import AGENT_SYSTEM_PROMPT, AGENT_USER_PROMPT, fill
 
 
 class PromptTest(unittest.TestCase):

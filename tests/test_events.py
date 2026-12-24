@@ -8,7 +8,7 @@ from datetime import timedelta
 
 from pydantic import ValidationError
 
-from ai_search_service.events.schema import EVENT_SCHEMA_VERSION, ChatTurnEvent
+from src.events.schema import EVENT_SCHEMA_VERSION, ChatTurnEvent
 
 # a full event, as it would be published for an answered follow-up question
 SAMPLE = {

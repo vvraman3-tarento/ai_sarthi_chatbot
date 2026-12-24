@@ -1,9 +1,12 @@
 fastapi
+#fastapi[standard]
 uvicorn
 redis
 qdrant-client
 fastembed
+sentence-transformers
 google-genai
+#google-genai>=3.11
 pandas
 openpyxl
 python-dotenv

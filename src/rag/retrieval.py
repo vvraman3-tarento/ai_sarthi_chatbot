@@ -6,11 +6,11 @@ from fastembed import SparseTextEmbedding
 from google.genai import types
 from qdrant_client import AsyncQdrantClient, models
 
-from ai_search_service.core.config import COLLECTION, EMBED_MODEL, FETCH_K, QDRANT_API_KEY, QDRANT_URL, TOP_K
-from ai_search_service.rag.genai_client import genai_client
+from src.core.config import COLLECTION, EMBED_MODEL, FETCH_K, QDRANT_API_KEY, QDRANT_URL, TOP_K
+from src.rag.genai_client import genai_client
 
 if TYPE_CHECKING:  # annotation only: api.py imports this module, so a runtime import would be circular
-    from ai_search_service.api import Timings
+    from src.api import Timings
 
 qdrant = AsyncQdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
 
