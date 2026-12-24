@@ -10,9 +10,9 @@ from unittest.mock import AsyncMock, patch
 import httpx
 from pydantic import SecretStr
 
-from ai_search_service.clients import user_api
-from ai_search_service.core.config import PROFILE_FAIL_TTL, PROFILE_TTL, settings
-from ai_search_service.storage import profile_store
+from src.clients import user_api
+from src.core.config import PROFILE_FAIL_TTL, PROFILE_TTL, settings
+from src.storage import profile_store
 
 RESPONSE = {  # trimmed copy of a UAT reply for a test user; the PII is here on purpose, none of it may come out
     "responseCode": "OK",

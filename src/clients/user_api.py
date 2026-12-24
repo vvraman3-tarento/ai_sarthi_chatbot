@@ -11,7 +11,7 @@ from urllib.parse import quote
 
 import httpx
 
-from ai_search_service.core.config import PROFILE_TIMEOUT, settings
+from src.core.config import PROFILE_TIMEOUT, settings
 
 log = logging.getLogger("rag.profile")
 # httpx logs every request URL at INFO, and our URL holds the raw user id, which must never reach the logs.

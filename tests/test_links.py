@@ -4,7 +4,7 @@ Run from the project root: python -m unittest discover -s tests -t .   (pytest a
 """
 import unittest
 
-from ai_search_service.rag.links import enforce_links, linkify_urls
+from src.rag.links import enforce_links, linkify_urls
 
 
 class EnforceLinksTest(unittest.TestCase):

@@ -19,16 +19,16 @@ from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from ai_search_service import profile_service
-from ai_search_service.clients import user_api
-from ai_search_service.events import producer
-from ai_search_service.rag import retrieval
-from ai_search_service.storage import session_store
-from ai_search_service.core.auth import AuthenticatedUser, get_current_user
-from ai_search_service.core.config import PREVIOUS_SESSIONS_LIMIT
-from ai_search_service.rag.detection.intent import DEFAULT_RESPONSES, Intent, detect_intent
-from ai_search_service.rag.detection.route import detect_route
-from ai_search_service.rag.agent import run_agent
+from src import profile_service
+from src.clients import user_api
+from src.events import producer
+from src.rag import retrieval
+from src.storage import session_store
+from src.core.auth import AuthenticatedUser, get_current_user
+from src.core.config import PREVIOUS_SESSIONS_LIMIT
+from src.rag.detection.intent import DEFAULT_RESPONSES, Intent, detect_intent
+from src.rag.detection.route import detect_route
+from src.rag.agent import run_agent
 
 # uvicorn only configures its own loggers, so set up the root logger for our timing lines.
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -242,8 +242,8 @@ async def warm_profile(user: AuthenticatedUser = Depends(get_current_user)):
 @app.get("/ui", include_in_schema=False)
 async def test_ui():
     """Plain HTML test frontend (same origin as /chat, so no CORS needed)."""
-    # parents[2] is the repo root (this file is src/ai_search_service/api.py)
-    return FileResponse(Path(__file__).resolve().parents[2] / "frontend" / "chat.html")
+    # parents[1] is the repo root (this file is src/api.py)
+    return FileResponse(Path(__file__).resolve().parents[1] / "frontend" / "chat.html")
 
 
 @app.get("/users/me/sessions")

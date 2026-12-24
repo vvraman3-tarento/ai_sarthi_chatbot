@@ -42,14 +42,14 @@ from pathlib import Path
 
 import pytest
 
-from ai_search_service.api import ChatRequest, Timings, _to_frontend_chunk
-from ai_search_service.core.config import (COLLECTION, EMBED_MODEL, FETCH_K, GCP_LOCATION, GCP_PROJECT, GEMINI_MODEL,
+from src.api import ChatRequest, Timings, _to_frontend_chunk
+from src.core.config import (COLLECTION, EMBED_MODEL, FETCH_K, GCP_LOCATION, GCP_PROJECT, GEMINI_MODEL,
                                            JUDGE_LOCATION, JUDGE_MODEL, TOP_K)
-from ai_search_service.rag import agent, retrieval
-from ai_search_service.rag.agent import run_agent
-from ai_search_service.rag.detection.name_request import asks_for_name
-from ai_search_service.rag.prompts import format_profile
-from ai_search_service.rag.tools import SearchState, chunk_header
+from src.rag import agent, retrieval
+from src.rag.agent import run_agent
+from src.rag.detection.name_request import asks_for_name
+from src.rag.prompts import format_profile
+from src.rag.tools import SearchState, chunk_header
 from tests import rag_eval_checks as checks_mod
 from tests.rag_eval_checks import Observed, area_status, evaluate
 from tests.rag_eval_dataset import (ANY, C4, C6, C7, C8, PLACEHOLDERS, PROFILES, PROMPT_CASES, QUESTIONS, EvalCase,

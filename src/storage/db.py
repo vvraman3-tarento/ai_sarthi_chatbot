@@ -3,7 +3,7 @@
 The table is created from this file (CREATE TABLE IF NOT EXISTS), so there is no migration tool.
 To change the table later, ALTER it by hand or add a migration tool then.
 
-Create the table (safe to run again):  python -m ai_search_service.storage.db
+Create the table (safe to run again):  python -m src.storage.db
 """
 import logging
 import time
@@ -11,8 +11,8 @@ import time
 import psycopg
 from psycopg.types.json import Jsonb
 
-from ai_search_service.core.config import settings
-from ai_search_service.events.schema import ChatTurnEvent
+from src.core.config import settings
+from src.events.schema import ChatTurnEvent
 
 log = logging.getLogger("rag.db")
 

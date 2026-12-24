@@ -7,9 +7,9 @@ import asyncio
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from ai_search_service import api
-from ai_search_service.core.auth import AuthenticatedUser
-from ai_search_service.rag.tools import SearchState
+from src import api
+from src.core.auth import AuthenticatedUser
+from src.rag.tools import SearchState
 
 USER = AuthenticatedUser(user_id="raw-user-id", token="")
 PROFILE = {"designation": "ACCOUNTANT", "orgName": "Dept of Project management"}

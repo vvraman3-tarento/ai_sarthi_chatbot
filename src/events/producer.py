@@ -10,8 +10,8 @@ import time
 
 from aiokafka import AIOKafkaProducer
 
-from ai_search_service.core.config import settings
-from ai_search_service.events.schema import ChatTurnEvent, event_from_response
+from src.core.config import settings
+from src.events.schema import ChatTurnEvent, event_from_response
 
 log = logging.getLogger("rag.events")
 

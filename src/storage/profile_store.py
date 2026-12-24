@@ -5,8 +5,8 @@ user:{user_hash}:profile_fail  -> STRING  "1" after a failed fetch; TTL PROFILE_
 """
 import json
 
-from ai_search_service.core.config import PROFILE_FAIL_TTL, PROFILE_TTL
-from ai_search_service.storage.session_store import rds
+from src.core.config import PROFILE_FAIL_TTL, PROFILE_TTL
+from src.storage.session_store import rds
 
 
 def _profile_key(user_hash: str) -> str:

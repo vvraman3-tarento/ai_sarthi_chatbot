@@ -4,7 +4,7 @@ Run from the project root: python -m unittest tests.test_name_request   (pytest 
 """
 import unittest
 
-from ai_search_service.rag.detection.name_request import asks_for_name
+from src.rag.detection.name_request import asks_for_name
 
 
 class NameRequestTest(unittest.TestCase):

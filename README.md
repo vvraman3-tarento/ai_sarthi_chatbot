@@ -41,7 +41,7 @@ cd Ai_sarthi_chatbot
 uv venv --python 3.12 .venv          # or: python3 -m venv .venv
 source .venv/bin/activate
 uv pip install -r requirements.txt   # or: pip install -r requirements.txt
-uv pip install -e .                  # makes the ai_search_service package importable
+uv pip install -e .                  # makes the src package importable
 ```
 
 The first run downloads the `Qdrant/bm25` sparse-embedding model (fastembed), so the first start is slow.
@@ -93,7 +93,7 @@ sudo -u postgres createdb -O <user> ai_rag_chatbot
 Create the table (safe to run again). Use the venv:
 ```bash
 source .venv/bin/activate
-python -m ai_search_service.storage.db
+python -m src.storage.db
 psql "$DATABASE_URL" -c '\dt'      # -> chat_history   (export DATABASE_URL first, or paste the URL)
 ```
 
@@ -140,7 +140,7 @@ Terminals 3 and later need the venv: `source .venv/bin/activate`.
 | 1 | Qdrant | `cd ~/qdrant && ./qdrant` | log shows HTTP listening on 6333 |
 | 2 | Kafka | `/opt/kafka/bin/kafka-server-start.sh /opt/kafka/config/server.properties` | `Kafka Server started` |
 | 3 | API | `python main.py` | http://127.0.0.1:8000/ui opens the test page |
-| 4 | Consumer | `python -m ai_search_service.consumer.main` | logs `received message` after a chat |
+| 4 | Consumer | `python -m src.consumer.main` | logs `received message` after a chat |
 | 5 | Streamlit (optional) | `streamlit run frontend/app.py` | http://localhost:8501 |
 
 Run terminals 3 to 5 from the repo root.
@@ -170,14 +170,14 @@ pytest tests -q --ignore=tests/test_rag_eval.py    # test_rag_eval.py runs the R
 | `Address already in use` | Another process has the port: `ss -ltnp \| grep <port>`. |
 | App exits at startup with a validation error | A required `.env` value is missing (`USER_ID_HMAC_KEY`, `REDIS_URL`, `QDRANT_URL`, `COLLECTION_NAME`, `GCP_PROJECT`). |
 | Google auth / `DefaultCredentialsError` | `GOOGLE_APPLICATION_CREDENTIALS` is not an absolute path to an existing file. |
-| `DATABASE_URL is not set` / connection refused | Fix `DATABASE_URL`, check `systemctl status postgresql`, and run `python -m ai_search_service.storage.db`. |
+| `DATABASE_URL is not set` / connection refused | Fix `DATABASE_URL`, check `systemctl status postgresql`, and run `python -m src.storage.db`. |
 | Collection not found | Snapshot not loaded. Redo the Qdrant snapshot step. |
 
 ## Project layout
 
 ```
 main.py                      API entrypoint (uvicorn)
-src/ai_search_service/
+src/src/
   api.py                     FastAPI routes (/chat, /ui, ...)
   core/                      config (.env settings), Keycloak auth
   rag/                       agent (one Gemini call + search_courses tool), tools, retrieval, filters, links,

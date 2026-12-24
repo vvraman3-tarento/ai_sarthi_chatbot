@@ -10,10 +10,10 @@ from unittest.mock import AsyncMock, patch
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
-from ai_search_service import api, profile_service
-from ai_search_service.clients import user_api
-from ai_search_service.core.auth import AuthenticatedUser, get_current_user
-from ai_search_service.core.config import settings
+from src import api, profile_service
+from src.clients import user_api
+from src.core.auth import AuthenticatedUser, get_current_user
+from src.core.config import settings
 
 USER = AuthenticatedUser(user_id="raw-user-id", token="")
 PROFILE = {"designation": "ACCOUNTANT", "orgName": "Dept of Project management"}

@@ -5,8 +5,8 @@ Run from the project root: python -m unittest discover -s tests -t .   (pytest a
 """
 import unittest
 
-from ai_search_service.api import _filters_to_list
-from ai_search_service.rag.filters import clean_filters
+from src.api import _filters_to_list
+from src.rag.filters import clean_filters
 
 
 class FiltersToListTest(unittest.TestCase):

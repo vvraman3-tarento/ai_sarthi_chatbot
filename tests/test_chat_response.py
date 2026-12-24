@@ -6,7 +6,7 @@ import unittest
 
 from pydantic import ValidationError
 
-from ai_search_service.api import ChatRequest, _reply
+from src.api import ChatRequest, _reply
 
 REQ = ChatRequest(session_id="s1", conversation_id="c1", query="hello")
 
@@ -26,7 +26,7 @@ class ChatResponseTest(unittest.TestCase):
         self.assertEqual(_reply(REQ, _T(), "answer", []).retrieved_chunks, [])
 
     def test_unknown_field_is_rejected(self):
-        from ai_search_service.api import ChatResponse
+        from src.api import ChatResponse
         with self.assertRaises(ValidationError):
             ChatResponse(session_id="s", conversation_id="c", query="q", answer="a", RetrievedChunks=[])
 

@@ -6,8 +6,8 @@ import asyncio
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from ai_search_service.rag import retrieval
-from ai_search_service.rag.tools import SearchState, chunk_header, make_search_tool
+from src.rag import retrieval
+from src.rag.tools import SearchState, chunk_header, make_search_tool
 
 
 class ChunkHeaderTest(unittest.TestCase):

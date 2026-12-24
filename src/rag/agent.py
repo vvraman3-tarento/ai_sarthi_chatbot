@@ -10,13 +10,13 @@ import re
 from fastapi import HTTPException
 from google.genai import types
 
-from ai_search_service.core.config import GEMINI_MODEL, LLM_RETRIES, MAX_SEARCHES
-from ai_search_service.rag.detection.name_request import asks_for_name
-from ai_search_service.rag.genai_client import genai_client
-from ai_search_service.rag.links import enforce_links, linkify_urls
-from ai_search_service.rag.prompts import AGENT_SYSTEM_PROMPT, AGENT_USER_PROMPT, fill, format_profile
-from ai_search_service.rag.tools import SearchState, make_search_tool
-from ai_search_service.storage.session_store import format_history
+from src.core.config import GEMINI_MODEL, LLM_RETRIES, MAX_SEARCHES
+from src.rag.detection.name_request import asks_for_name
+from src.rag.genai_client import genai_client
+from src.rag.links import enforce_links, linkify_urls
+from src.rag.prompts import AGENT_SYSTEM_PROMPT, AGENT_USER_PROMPT, fill, format_profile
+from src.rag.tools import SearchState, make_search_tool
+from src.storage.session_store import format_history
 
 log = logging.getLogger("rag.timing")
 

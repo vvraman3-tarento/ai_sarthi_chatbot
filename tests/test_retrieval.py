@@ -10,7 +10,7 @@ from unittest.mock import AsyncMock, patch
 
 import numpy as np
 
-from ai_search_service.rag import retrieval
+from src.rag import retrieval
 
 
 class _Timings:

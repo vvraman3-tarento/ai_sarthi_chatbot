@@ -7,10 +7,10 @@ Used by POST /profile/warm (frontend, when the chat opens) and, later, by /chat.
 import asyncio
 import logging
 
-from ai_search_service.clients import user_api
-from ai_search_service.core.auth import AuthenticatedUser
-from ai_search_service.core.config import PROFILE_TIMEOUT, settings
-from ai_search_service.storage import profile_store
+from src.clients import user_api
+from src.core.auth import AuthenticatedUser
+from src.core.config import PROFILE_TIMEOUT, settings
+from src.storage import profile_store
 
 log = logging.getLogger("rag.profile")
 

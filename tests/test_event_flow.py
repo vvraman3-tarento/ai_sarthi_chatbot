@@ -7,9 +7,9 @@ import unittest
 import uuid
 from unittest.mock import AsyncMock, patch
 
-from ai_search_service.api import ChatRequest, _reply
-from ai_search_service.events import producer
-from ai_search_service.events.schema import event_from_response
+from src.api import ChatRequest, _reply
+from src.events import producer
+from src.events.schema import event_from_response
 
 REQ = ChatRequest(session_id="s1", conversation_id="c1", query="python courses?")
 
@@ -77,7 +77,7 @@ class PublishResponseTest(unittest.IsolatedAsyncioTestCase):
 
 def _db_reachable() -> bool:
     try:
-        from ai_search_service.storage import db
+        from src.storage import db
         with db.connect() as conn:
             conn.execute("select 1 from chat_history limit 1")
         return True
@@ -88,7 +88,7 @@ def _db_reachable() -> bool:
 @unittest.skipUnless(_db_reachable(), "Postgres / chat_history not reachable")
 class InsertChatHistoryTest(unittest.TestCase):
     def test_insert_then_duplicate_is_ignored(self):
-        from ai_search_service.storage import db
+        from src.storage import db
         cid = f"test-{uuid.uuid4()}"
         event = event_from_response("hash123", _response(chunks=[CHUNK], search_flag=True,
                                                          metadata_filters=[{"field": "language", "value": "Hindi"}]))

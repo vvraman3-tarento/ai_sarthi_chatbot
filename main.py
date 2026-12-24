@@ -8,7 +8,7 @@ import logging
 
 import uvicorn
 
-from ai_search_service.api import app
+from src.api import app
 
 HOST, PORT = "127.0.0.1", 8000
 
